@@ -1,0 +1,73 @@
+
+
+.chat_container{
+    height: calc(100vh - 84px) !important;
+    margin-bottom: 0;
+}
+
+.mb-07{
+    margin-bottom: .7rem;
+}
+
+.chat_layout{
+    display: flex;
+    height: inherit;
+    flex-direction: column;
+}
+
+.chat_layout .row{
+    display: block;
+    flex-grow: 1;
+    overflow-y: scroll;
+}
+
+.user_message{
+    border-radius: 30px;
+    background-color: #3f3f3f;
+}
+
+.search_icon{
+    font-size: 17px !important;
+}
+
+.upload_icon{
+    font-size: 17px !important;
+}
+
+.upload_icon_container{
+    padding: 9px;
+    border-radius: 50%;
+    display: flex;
+    cursor: pointer;
+}
+
+.user_message h6{
+    padding:10px 24px;
+    font-weight: 500;
+    color:#dedbdb;
+    text-transform:none;
+}
+
+.ai_message{
+    border-radius: 30px;
+    border: 1px dashed #3f3f3f;
+}
+
+.ai_message h6{
+    padding:10px 24px;
+    font-weight: 500;
+    color:#3f3f3f;
+    text-transform:none;
+}
+
+.ai_message div{
+    padding:10px 24px;
+    color:#3f3f3f;
+    font-weight: 400;
+    font-size: .7142em;
+
+}
+
+input[type="file"]{
+    display: none;
+}

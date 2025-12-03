@@ -1,0 +1,23 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "baseUrl": "./",
+    "outDir": "./dist/out-tsc",
+    "sourceMap": true,
+    "declaration": false,
+    "module": "es2015",
+    "moduleResolution": "node",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "allowSyntheticDefaultImports": true,
+    "skipLibCheck": true,                 // ✅ prevent pdfjs-dist d.ts errors
+    "target": "ES2020",                   // reasonable modern target
+    "typeRoots": [
+      "node_modules/@types"
+    ],
+    "lib": [
+      "ES2020", "DOM", "DOM.Iterable"
+    ]
+  }
+}

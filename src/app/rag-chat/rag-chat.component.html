@@ -1,0 +1,82 @@
+<div class="panel-header panel-header-sm"></div>
+<div class="main-content">
+  <div class="row">
+    <div class="col-md-12">
+      <div class="card chat_container">
+        <div class="card-body all-icons chat_layout">
+
+          <!-- Conversation history -->
+          <div class="row">
+            <ng-container *ngFor="let m of history; trackBy: trackByMsg">
+              <!-- User bubble -->
+              <div class="font-icon-list col-10 mb-07" *ngIf="m.role === 'user'">
+                <div class="user_message">
+                  <h6>{{ m.content }}</h6>
+                </div>
+              </div>
+
+              <!-- Assistant bubble -->
+              <div class="font-icon-list col-10 mb-07 offset-2" *ngIf="m.role === 'assistant'">
+                <div class="ai_message">
+                    <h6 [innerHTML]="m.content"></h6>
+
+                  <div *ngIf="m.chunks?.length">
+                    <p>Retrieved Context</p>
+                    <ul>
+                      <li *ngFor="let c of m.chunks">
+                        <strong>Score: {{ c.score | percent:'1.2-2' }}</strong>
+                        <p>{{ c.text }}</p>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+
+          <!-- Input -->
+          <form (submit)="$event.preventDefault(); ask();">
+            <div class="input-group no-border">
+              <input
+                [(ngModel)]="question"
+                name="question"
+                type="text"
+                class="form-control"
+                [placeholder]="loading ? 'Thinking...' : 'Question...'"
+                [disabled]="loading"
+              />
+
+              <div class="input-group-append">
+                <div class="input-group-text">
+                  <div
+                    class="bg-dark text-white mr-4 upload_icon_container"
+                    (click)="uploading ? null : fileInput.click()"
+                  >
+                    <input
+                      type="file"
+                      #fileInput
+                      accept=".pdf,.txt,application/pdf,text/plain"
+                      (change)="onFilesSelected($event); upload()"
+                    />
+                    <ng-container *ngIf="uploading; else elseBlock">
+                      <i class="now-ui-icons loader_refresh upload_icon"></i>
+                    </ng-container>
+                    <ng-template #elseBlock>
+                      <i class="now-ui-icons arrows-1_cloud-upload-94 upload_icon"></i>
+                    </ng-template>
+                  </div>
+
+                  <i
+                    class="now-ui-icons ui-1_send search_icon"
+                    (click)="ask()"
+                  ></i>
+                </div>
+              </div>
+            </div>
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

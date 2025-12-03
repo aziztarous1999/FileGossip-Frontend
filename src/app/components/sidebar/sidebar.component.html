@@ -1,0 +1,41 @@
+
+<div class="logo">
+    <a href="" class="simple-text logo-mini">
+      <div class="logo-img">
+          <img src="./assets/img/angular2-logo-white.png"/>
+      </div>
+    </a>
+    <a href="" class="simple-text logo-normal title_text">
+        FileGossip
+    </a>
+</div>
+<div class="sidebar-wrapper">
+    <ul class="nav">
+        <li *ngFor="let uploadedFile of uploadedFiles; let i = index" class="nav-item" [ngClass]="{'active': hoveredIndex === i}" (mouseover)="hoveredIndex = i" (mouseleave)="hoveredIndex = -1">
+            <a (click)="confirmAndDelete(uploadedFile)" style="cursor: pointer;">
+                <i class="now-ui-icons files_paper" [ngClass]="{'ui-1_simple-remove': hoveredIndex === i, 'files_paper': hoveredIndex !== i}"></i>
+                <p class="file-name" [ngbTooltip]="uploadedFile.name">{{uploadedFile.name}}</p>
+            </a>
+        </li>
+
+        <li class="active-pro nav-item active" (click)="uploading ? null : fileInput.click()">
+            <a  style="cursor: pointer;">
+                <div class="bg-dark text-white mr-4 upload_icon_container">
+                    <input
+                      type="file"
+                      #fileInput
+                      accept=".pdf,.txt,application/pdf,text/plain"
+                      (change)="onFilesSelected($event); upload()"
+                    />
+                    <ng-container *ngIf="uploading; else elseBlock">
+                      <i class="now-ui-icons loader_refresh upload_icon"></i>
+                    </ng-container>
+                    <ng-template #elseBlock>
+                      <i class="now-ui-icons arrows-1_cloud-upload-94 upload_icon"></i>
+                    </ng-template>
+                  </div>
+                <p>Upload a File</p>
+            </a>
+        </li>
+    </ul>
+</div>

@@ -1,0 +1,14 @@
+.file-name {
+    font-weight: bold; /* Example property */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.title_text{
+    text-transform: none !important;
+}
+
+input[type="file"]{
+    display: none;
+}

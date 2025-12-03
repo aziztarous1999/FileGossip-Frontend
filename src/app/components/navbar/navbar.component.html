@@ -1,0 +1,21 @@
+
+<nav class="navbar navbar-expand-lg navbar-transparent  navbar-absolute bg-primary fixed-top">
+    <div class="container-fluid">
+        <div class="navbar-wrapper">
+            <div class="navbar-toggle">
+                <button type="button" class="navbar-toggler" (click)="sidebarToggle()">
+                    <span class="navbar-toggler-bar bar1"></span>
+                    <span class="navbar-toggler-bar bar2"></span>
+                    <span class="navbar-toggler-bar bar3"></span>
+                </button>
+            </div>
+            <a class="navbar-brand" href="#pablo">{{getTitle()}}</a>
+        </div>
+
+        <div class="justify-content-end">
+              <button class="nav-link" (click)="newChat()">
+                  <i class="now-ui-icons ui-1_simple-add mr-2"></i>New Chat
+              </button>
+        </div>
+    </div>
+</nav>
